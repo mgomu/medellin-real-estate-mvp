@@ -128,11 +128,14 @@ export default function PropertyTable() {
                   <td>
                     <div className="flex gap-2">
                       <button
-                        className="text-xs text-red-500 hover:text-red-700"
+                        type="button"
+                        className="delete-button"
+                        aria-label={`Eliminar ${p.name}`}
+                        title={`Eliminar ${p.name}`}
                         onClick={() => handleDelete(p.id, p.name)}
                         disabled={deletingId === p.id}
                       >
-                        {deletingId === p.id ? '...' : '🗑️'}
+                        {deletingId === p.id ? 'Eliminando…' : '🗑️ Eliminar'}
                       </button>
                     </div>
                   </td>

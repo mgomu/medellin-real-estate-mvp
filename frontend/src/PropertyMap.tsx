@@ -134,7 +134,7 @@ export default function PropertyMap() {
   }, []);
 
   return (
-    <div className="card h-[calc(100vh-180px)] min-h-[500px] flex flex-col">
+    <div className="card map-card">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
         <div>
           <h2 className="card-header">🗺️ Mapa de Inmuebles</h2>
@@ -189,7 +189,7 @@ export default function PropertyMap() {
         </div>
       </div>
 
-      <div className="flex-1 relative rounded-xl overflow-hidden border border-gray-200">
+      <div className="map-viewport">
         <MapContainer
           center={MEDELLIN_CENTER}
           zoom={DEFAULT_ZOOM}
