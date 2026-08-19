@@ -105,7 +105,9 @@ class Property(Base):
 
     neighborhood = relationship("Neighborhood", backref="properties")
     creator = relationship("User", backref="created_properties")
-
+    price_observations = relationship("PriceObservation", back_populates="property", cascade="all, delete-orphan")
+    transactions = relationship("Transaction", back_populates="property", cascade="all, delete-orphan")
+    images = relationship("PropertyImage", back_populates="property", cascade="all, delete-orphan")
 
 # ── Price Observations ──────────────────────────────────────────────
 class PriceObservation(Base):
@@ -128,7 +130,7 @@ class PriceObservation(Base):
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"))
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
-    property = relationship("Property", backref="price_observations")
+    property = relationship("Property", back_populates="price_observations")
 
 
 # ── Transactions ────────────────────────────────────────────────────
@@ -157,7 +159,7 @@ class Transaction(Base):
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"))
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
-    property = relationship("Property", backref="transactions")
+    property = relationship("Property", back_populates="transactions")
 
 
 # ── Property Images ─────────────────────────────────────────────────
@@ -172,4 +174,4 @@ class PropertyImage(Base):
     uploaded_by = Column(UUID(as_uuid=True), ForeignKey("users.id"))
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
-    property = relationship("Property", backref="images")
+    property = relationship("Property", back_populates="images")
