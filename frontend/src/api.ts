@@ -146,6 +146,10 @@ export const getProperties = (params?: Record<string, string>) => {
   const qs = params ? '?' + new URLSearchParams(params).toString() : '';
   return apiFetch<Property[]>(`/properties/${qs}`);
 };
+export const getPropertiesInBBox = (params: Record<string, string>) => {
+  const qs = '?' + new URLSearchParams(params).toString();
+  return apiFetch<Property[]>(`/properties/bbox${qs}`);
+};
 export const getProperty = (id: string) => apiFetch<Property>(`/properties/${id}`);
 export const createProperty = (data: PropertyCreate) =>
   apiFetch<Property>('/properties/', { method: 'POST', body: JSON.stringify(data) });
