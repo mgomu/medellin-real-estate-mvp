@@ -14,7 +14,7 @@ import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 from httpx._transports.asgi import ASGITransport
-from sqlalchemy import Column, ForeignKey, Integer, Numeric, String, Text, select, func, event
+from sqlalchemy import Column, ForeignKey, Integer, Numeric, String, Text, select, func, event, Index
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, relationship
@@ -49,6 +49,10 @@ class TestProperty(TestBase):
     created_at = Column(Text)
     updated_at = Column(Text)
 
+    price_observations = relationship("TestPriceObservation", back_populates="property", cascade="all, delete-orphan")
+    transactions = relationship("TestTransaction", back_populates="property", cascade="all, delete-orphan")
+    images = relationship("TestPropertyImage", back_populates="property", cascade="all, delete-orphan")
+
 
 class TestPriceObservation(TestBase):
     __tablename__ = "price_observations"
@@ -64,7 +68,7 @@ class TestPriceObservation(TestBase):
     created_by = Column(PGUUID(as_uuid=True))
     created_at = Column(Text)
 
-    property = relationship("TestProperty", backref="price_observations", passive_deletes=True)
+    property = relationship("TestProperty", back_populates="price_observations")
 
 
 class TestTransaction(TestBase):
@@ -86,7 +90,7 @@ class TestTransaction(TestBase):
     created_by = Column(PGUUID(as_uuid=True))
     created_at = Column(Text)
 
-    property = relationship("TestProperty", backref="transactions", passive_deletes=True)
+    property = relationship("TestProperty", back_populates="transactions")
 
 
 class TestPropertyImage(TestBase):
@@ -99,7 +103,7 @@ class TestPropertyImage(TestBase):
     uploaded_by = Column(PGUUID(as_uuid=True))
     created_at = Column(Text)
 
-    property = relationship("TestProperty", backref="images", passive_deletes=True)
+    property = relationship("TestProperty", back_populates="images")
 
 
 @pytest_asyncio.fixture(scope="module")
