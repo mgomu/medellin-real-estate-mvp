@@ -119,7 +119,7 @@ export default function CsvImport() {
 
   return (
     <div className="card">
-      <h2 className="card-header">📄 Importar CSV / Spreadsheet</h2>
+      <h2 className="card-header">Importar propiedades desde CSV</h2>
 
       <div className="mb-4">
         <button className="btn-secondary text-xs" onClick={downloadTemplate}>

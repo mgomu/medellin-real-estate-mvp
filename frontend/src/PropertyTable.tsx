@@ -63,7 +63,7 @@ export default function PropertyTable() {
 
   return (
     <div className="card">
-      <h2 className="card-header">📊 Propiedades Registradas</h2>
+      <h2 className="card-header">Inventario registrado</h2>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-4">

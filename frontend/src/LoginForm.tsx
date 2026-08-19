@@ -11,49 +11,10 @@ export default function LoginForm() {
     e.preventDefault();
     if (!name.trim()) return;
     setLoading(true);
-    try {
-      const user = await quickLogin(name.trim());
-      setCurrentUser(user);
-      showToast(`Bienvenido, ${user.full_name}!`);
-    } catch (err: any) {
-      showToast(`Error: ${err.message}`, 'error');
-    } finally {
-      setLoading(false);
-    }
+    try { const user = await quickLogin(name.trim()); setCurrentUser(user); showToast(`Bienvenido, ${user.full_name}!`); }
+    catch (err: any) { showToast(`Error: ${err.message}`, 'error'); }
+    finally { setLoading(false); }
   };
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-green-50">
-      <div className="card max-w-md w-full mx-4">
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">🏢 Inmobiliaria Medellín</h1>
-          <p className="text-gray-500 mt-2">Base de conocimiento inmobiliario georreferenciada</p>
-        </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="form-label">Tu nombre</label>
-            <input
-              type="text"
-              className="form-input"
-              placeholder="Nombre completo"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              autoFocus
-              required
-            />
-            <p className="text-xs text-gray-400 mt-1">
-              Se creará un usuario automáticamente si no existe
-            </p>
-          </div>
-          <button
-            type="submit"
-            className="btn-primary w-full"
-            disabled={loading}
-          >
-            {loading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
+  return <div className="login-shell"><div className="login-panel"><div className="login-card"><div className="brand login-brand"><div className="brand-mark">MR</div><div><strong>Medellín Real Estate</strong><span>Base inmobiliaria</span></div></div><div className="login-rule" /><p className="eyebrow">Acceso</p><h1>Entrar a la base</h1><p className="login-subtitle">Ingresa tu nombre para continuar.</p><form onSubmit={handleSubmit}><label className="form-label" htmlFor="full-name">Nombre completo</label><input id="full-name" type="text" className="form-input" placeholder="Ej. Ana Rodríguez" value={name} onChange={e => setName(e.target.value)} autoFocus required /><button type="submit" className="button button-primary button-large" disabled={loading}>{loading ? 'Entrando…' : 'Entrar'}<span>→</span></button></form><p className="login-note">La sesión se guarda en este dispositivo.</p></div><footer className="login-footer"><span>Medellín Real Estate</span><span>Uso interno</span></footer></div><div className="login-aside"><div className="aside-number">01</div><p>Una base sencilla para registrar propiedades, precios y transacciones del mercado de Medellín.</p></div></div>;
 }

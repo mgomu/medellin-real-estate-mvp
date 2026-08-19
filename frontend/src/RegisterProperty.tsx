@@ -83,7 +83,7 @@ export default function RegisterProperty() {
 
   return (
     <div className="card">
-      <h2 className="card-header">📋 Registrar Propiedad / Proyecto</h2>
+      <h2 className="card-header">Información de la propiedad</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Row 1: Name + Type + Status */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

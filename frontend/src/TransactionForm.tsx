@@ -72,7 +72,7 @@ export default function TransactionForm() {
 
   return (
     <div className="card">
-      <h2 className="card-header">📝 Registrar Transacción</h2>
+      <h2 className="card-header">Nueva transacción</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
