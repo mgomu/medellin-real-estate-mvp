@@ -95,14 +95,36 @@ async def properties_in_bbox(
     north: float = Query(..., ge=-90, le=90),
     west: float = Query(..., ge=-180, le=180),
     east: float = Query(..., ge=-180, le=180),
+    property_type: Optional[str] = None,
+    status: Optional[str] = None,
+    include_missing: bool = Query(False, description="If true, also include properties with no coordinates when filters match."),
     db: AsyncSession = Depends(get_db),
 ):
-    """Find properties within a bounding box."""
+    """Find properties within a bounding box, optionally filtered by type/status."""
     bbox_geom = from_shape(box(west, south, east, north), srid=4326)
-    q = select(Property).where(
-        func.ST_Within(Property.geom, bbox_geom)
+
+    in_bbox = select(Property).where(
+        Property.geom.isnot(None),
+        func.ST_Within(Property.geom, bbox_geom),
     )
-    result = await db.execute(q)
+
+    if property_type:
+        in_bbox = in_bbox.where(Property.property_type == property_type)
+    if status:
+        in_bbox = in_bbox.where(Property.status == status)
+
+    if include_missing:
+        missing_filter = [Property.geom.is_(None)]
+        if property_type:
+            missing_filter.append(Property.property_type == property_type)
+        if status:
+            missing_filter.append(Property.status == status)
+        missing = select(Property).where(*missing_filter)
+        q = in_bbox.union_all(missing).order_by(Property.name)
+        result = await db.execute(q)
+        return [_to_read(p) for p in result.scalars().all()]
+
+    result = await db.execute(in_bbox)
     return [_to_read(p) for p in result.scalars().all()]
 
 

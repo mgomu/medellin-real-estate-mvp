@@ -5,12 +5,14 @@ import RegisterProperty from './RegisterProperty';
 import PriceObservationForm from './PriceObservationForm';
 import TransactionForm from './TransactionForm';
 import PropertyTable from './PropertyTable';
+import PropertyMap from './PropertyMap';
 import CsvImport from './CsvImport';
 import ToastContainer from './Toast';
 
-type Tab = 'register' | 'price' | 'transaction' | 'table' | 'import';
+type Tab = 'map' | 'register' | 'price' | 'transaction' | 'table' | 'import';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
+  { id: 'map', label: 'Mapa', icon: '🗺️' },
   { id: 'register', label: 'Registrar Propiedad', icon: '🏢' },
   { id: 'price', label: 'Observar Precio', icon: '💰' },
   { id: 'transaction', label: 'Transacción', icon: '📝' },
@@ -20,7 +22,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 
 export default function App() {
   const { currentUser, loading, logout } = useUser();
-  const [activeTab, setActiveTab] = useState<Tab>('register');
+  const [activeTab, setActiveTab] = useState<Tab>('map');
 
   if (loading) {
     return (
@@ -84,6 +86,7 @@ export default function App() {
 
       {/* Content */}
       <main className="max-w-7xl mx-auto px-4 py-6">
+        {activeTab === 'map' && <PropertyMap />}
         {activeTab === 'register' && <RegisterProperty />}
         {activeTab === 'price' && <PriceObservationForm />}
         {activeTab === 'transaction' && <TransactionForm />}
