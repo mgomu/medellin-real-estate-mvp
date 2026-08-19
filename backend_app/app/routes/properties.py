@@ -178,6 +178,8 @@ async def delete_property(property_id: UUID, db: AsyncSession = Depends(get_db))
     if not prop:
         raise HTTPException(status_code=404, detail="Property not found")
     await db.delete(prop)
+    await db.commit()
+    return None
 
 
 # ── Price Observations (nested under properties) ────────────────────
